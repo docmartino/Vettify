@@ -1,5 +1,7 @@
 import { relations } from "drizzle-orm"
 import { users } from "./users"
+import { userSessions } from "./user-sessions"
+import { userOauthAccounts } from "./user-oauth-accounts"
 import { userPasswords } from "./user-passwords"
 import { userProfiles } from "./user-profiles"
 import { categories } from "./categories"
@@ -20,10 +22,20 @@ import { answers } from "./answers"
 import { answerAssertionResults } from "./answer-assertion-results"
 
 export const usersRelations = relations(users, ({ one, many }) => ({
-  password:  one(userPasswords, { fields: [users.id], references: [userPasswords.userId] }),
-  profile:   one(userProfiles,  { fields: [users.id], references: [userProfiles.userId] }),
-  questions: many(questions),
-  tests:     many(tests),
+  password:      one(userPasswords,  { fields: [users.id], references: [userPasswords.userId] }),
+  profile:       one(userProfiles,   { fields: [users.id], references: [userProfiles.userId] }),
+  questions:     many(questions),
+  tests:         many(tests),
+  sessions:      many(userSessions),
+  oauthAccounts: many(userOauthAccounts),
+}))
+
+export const userSessionsRelations = relations(userSessions, ({ one }) => ({
+  user: one(users, { fields: [userSessions.userId], references: [users.id] }),
+}))
+
+export const userOauthAccountsRelations = relations(userOauthAccounts, ({ one }) => ({
+  user: one(users, { fields: [userOauthAccounts.userId], references: [users.id] }),
 }))
 
 export const userPasswordsRelations = relations(userPasswords, ({ one }) => ({

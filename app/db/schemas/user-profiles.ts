@@ -6,6 +6,7 @@ export const userProfiles = pgTable("user_profiles", {
   firstName:   varchar("first_name",   { length: 255 }),
   lastName:    varchar("last_name",    { length: 255 }),
   email:       varchar("email",        { length: 255 }).notNull().unique(),
+  avatarUrl:   text("avatar_url"),
   language:    varchar("language",     { length: 10 }),
   address:     text("address"),
   phoneNumber: varchar("phone_number", { length: 50 }),

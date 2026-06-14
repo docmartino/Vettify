@@ -15,6 +15,13 @@
       "when": 1780232802345,
       "tag": "0001_little_scarlet_witch",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1780239720160,
+      "tag": "0002_nosy_blazing_skull",
+      "breakpoints": true
     }
   ]
 }
